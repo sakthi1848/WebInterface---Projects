@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import "./Portfolio.css";
 
 function Home() {
@@ -197,7 +197,7 @@ function Contact() {
 
 function Portfolio() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <nav className="navbar">
 
         <div className="logo">
@@ -259,7 +259,7 @@ function Portfolio() {
         />
 
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

@@ -1,0 +1,14 @@
+# Dependencies across root and all nested Vite projects
+node_modules/
+**/node_modules/
+
+# Vite local build outputs (published bundles live in /projects)
+**/dist/
+
+# Logs & OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.*

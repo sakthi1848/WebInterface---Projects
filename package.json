@@ -1,0 +1,11 @@
+{
+  "name": "web-projects-showcase",
+  "version": "1.0.0",
+  "description": "Interactive multi-project web showcase by Sakthivel S featuring 10 applications built with React, Vite, HTML5, CSS3, and JavaScript.",
+  "scripts": {
+    "build": "node build-all.js",
+    "preview": "npx serve ."
+  },
+  "author": "Sakthivel S",
+  "license": "MIT"
+}
