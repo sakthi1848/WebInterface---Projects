@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import "./Portfolio.css";
 
@@ -95,36 +95,44 @@ function Skills() {
 }
 
 function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   const projects = [
     {
       title: "Student Report Generator",
       description:
-        "A project used to generate student academic reports."
+        "A project used to generate student academic reports.",
+      tech: "React, Vite, CSS3"
     },
     {
       title: "Bank Account Management",
       description:
-        "A Java OOP project used to manage bank accounts and transactions."
+        "A Java OOP project used to manage bank accounts and transactions.",
+      tech: "Java, OOP, Abstraction"
     },
     {
       title: "Library Management System",
       description:
-        "A system used to manage books, students and library records."
+        "A system used to manage books, students and library records.",
+      tech: "Python, Lists, CLI"
     },
     {
       title: "India Travel Explorer",
       description:
-        "A tourism website designed to explore different destinations in India."
+        "A tourism website designed to explore different destinations in India.",
+      tech: "HTML5, CSS3, JavaScript"
     },
     {
       title: "Student Attendance Tracker",
       description:
-        "A React application used to track and manage student attendance."
+        "A React application used to track and manage student attendance.",
+      tech: "React, Vite, State Management"
     },
     {
       title: "Simple Quiz Game",
       description:
-        "A Python project that provides questions and calculates the user's score."
+        "A Python project that provides questions and calculates the user's score.",
+      tech: "Python, Loops, Dictionaries"
     }
   ];
 
@@ -139,12 +147,53 @@ function Projects() {
 
             <p>{project.description}</p>
 
-            <button>
+            <button
+              type="button"
+              onClick={() => setSelectedProject(project)}
+            >
               View Project
             </button>
           </div>
         ))}
       </div>
+
+      {selectedProject && (
+        <div
+          className="project-modal"
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.65)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            zIndex: 1000
+          }}
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="about-card"
+            style={{ maxWidth: "480px", width: "100%" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2>{selectedProject.title}</h2>
+            <p>{selectedProject.description}</p>
+            <p>
+              <strong>Technologies:</strong> {selectedProject.tech}
+            </p>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setSelectedProject(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
